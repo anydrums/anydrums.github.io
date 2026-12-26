@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnyDrums: Make anything your drum kit</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>AnyDrums: Make anything your drum kit</title>
 <meta name="description" content="Lay down your phone and drum with your hands on a table, a book or a plate. AnyDrums plays the right drum instantly."><link rel="alternate" hreflang="de" href="index.html"><link rel="preload" href="schrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="icons.css"><style>
 :root{--paper:#F6F5F1;--ink:#141414;--red:#D9381E;--muted:#6B6963;--pad:clamp(22px,3.1vw,56px)}
 
@@ -40,7 +41,7 @@ dialog{border:0;border-radius:28px;background:var(--paper);color:var(--ink);padd
 @media(max-width:1120px){.kacheln{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:18px}.kachel{grid-row:auto;grid-template-rows:auto}}
 @media(min-width:821px) and (max-width:1120px){.kachel{grid-template:auto 1fr/minmax(0,1fr) minmax(0,400px);column-gap:40px}.kachel .bild{grid-area:1/2/3/3;margin-top:0}}
 </style></head><body>
-<section class="hero"><a class="sprache flagge" href="index.html" lang="de" hreflang="de" aria-label="Deutsch" title="Deutsch"></a><div class="say"><div><h1>AnyDrums</h1><p class="slogan">Make anything<br>your drum kit.</p></div><div><p>Place your phone on the table and build a drum set with anything around: a cup, a book, the table itself… AnyDrums captures all the sounds, maps them to a drum, and plays the corresponding sound.</p><div class="act"><button class="go" id="go" aria-pressed="false">Play a beat</button><span>Coming soon to the App Store</span></div></div></div>
+<section class="hero"><nav class="sprache" aria-label="Language"><a href="index.html" lang="de" hreflang="de" aria-label="Deutsch" title="Deutsch">DE</a><b aria-current="true">EN</b></nav><div class="say"><div><h1>AnyDrums</h1><p class="slogan">Make anything<br>your drum kit.</p></div><div><p>Place your phone on the table and build a drum set with anything around: a cup, a book, the table itself… AnyDrums captures all the sounds, maps them to a drum, and plays the corresponding sound.</p><div class="act"><button class="go" id="go" aria-pressed="false">Play a beat</button><span>Coming soon to the App Store</span></div></div></div>
 <svg class="table" id="t" viewBox="0 0 1000 1000" preserveAspectRatio="xMinYMid meet" role="group" aria-label="A table from above to drum on">
 <defs><clipPath id="top"><rect class="tp" x="24" y="44" width="4000" height="896" rx="40"/></clipPath><clipPath id="cover"><path d="M0 0H196a8 8 0 0 1 8 8V276a8 8 0 0 1-8 8H0z"/></clipPath>
 <radialGradient id="well" cx=".56" cy=".58" r=".56"><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#6d6352" stop-opacity=".10"/><stop offset="1" stop-color="#6d6352" stop-opacity=".30"/></radialGradient>
