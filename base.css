@@ -8,5 +8,5 @@ a{color:inherit}img,svg{display:block;max-width:100%}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .ic{display:block;width:58%;aspect-ratio:1;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;pointer-events:none}
 /* Sprache umstellen: runde Flagge der anderen Sprache, Name für Screenreader und als Hinweis beim Zeigen */
-.sprache{display:flex;font-size:17px;line-height:20px;letter-spacing:.01em}.sprache>*{padding:7px 7px 14px;font-weight:500}.sprache a{color:#6B6963;text-decoration:none}.sprache a:hover{color:#141414}.sprache b{color:#141414;font-weight:700;text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:5px}
+.sprache{display:flex;font-size:17px;line-height:20px;letter-spacing:.01em}.sprache>*{padding:7px 7px 14px;font-weight:500}.sprache a{color:#6B6963;text-decoration:none}.sprache a:hover{color:#141414}.sprache b{color:#141414;font-weight:700;position:relative}.sprache b:after{content:"";position:absolute;left:7px;right:7px;top:26px;height:2px;background:currentColor}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
