@@ -6,6 +6,10 @@
 /* Kopfhörer und was herauskommt: schwarz und weiß wie im Comic */
 .ohr path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}.ohr circle{fill:var(--ink)}.ohr .hoerer>path{stroke-width:15}.ohr ellipse{fill:var(--paper)}
 #luft path{opacity:0}#luft path{fill:none;stroke:var(--ink)}
+/* Hier schlagen: der Punkt pulsiert, bis jemand zum ersten Mal selbst schlägt; der Satz bleibt */
+#word text{font-weight:600;letter-spacing:-.01em}#hier{transition:opacity .2s}#hier.weg{opacity:0}#hier circle{fill:var(--red)}#hier circle:not(:last-child){fill:none;stroke:var(--red);stroke-width:4;vector-effect:non-scaling-stroke;opacity:.6}#hier circle:first-child{transform:scale(.7)}
+@media(prefers-reduced-motion:no-preference){#hier:not(.weg) circle{animation:ring 2.2s cubic-bezier(.2,.6,.4,1) infinite}#hier:not(.weg) circle:nth-child(2){animation-delay:.22s}#hier:not(.weg) circle:last-child{animation:punkt 2.2s cubic-bezier(.16,1,.3,1) infinite}}
+@keyframes ring{0%{transform:scale(.38);opacity:0}6%{opacity:.9}28%{opacity:.7}60%,to{transform:none;opacity:0}}@keyframes punkt{0%{transform:scale(1.35)}30%,to{transform:none}}
 ::selection{background:var(--red);color:#fff}:focus-visible{outline-color:var(--ink)}
 body{letter-spacing:.008em;background:var(--paper);color:var(--ink);font:17px/1.5 "Inter Tight","Helvetica Neue",Arial,sans-serif}
 h1,h2{font-weight:700;letter-spacing:-.022em;line-height:.98;text-wrap:balance}
@@ -55,7 +59,7 @@ dialog{border:0;border-radius:28px;background:var(--paper);color:var(--ink);padd
 <g class="o" role="button" tabindex="0" data-k="snare" aria-label="Hit the left side of the table: snare"><rect class="rim tp" x="24" y="44" width="406" height="896" rx="40" fill="transparent"/></g>
 <g clip-path="url(#top)" class="no"><circle id="spot" r="250" fill="#D9381E" style="transform:scale(0)"/><circle id="spotl" r="250" fill="#D9381E" style="transform:scale(0)"/><rect class="tp" x="26.500" y="46.500" width="4000" height="891" rx="37" fill="none" stroke="#141414" stroke-width="5"/></g>
 <g class="no ohr"><path id="kh" d="M843 800C843 915 770 925 710 905S633 860 625 800"/><g id="oben"><path d="M632 800C628 770 611 751 606 716M632 800C628 770 657 742 662 704"/><g transform="translate(606 716) rotate(-8) scale(1 1)"><g class="hoerer"><path d="M0 0V-62" stroke-width="15"/><circle cx="-9" cy="-70" r="22"/><g transform="translate(-9 -70) rotate(-98)"><ellipse cx="13" rx="4.500" ry="11"/></g></g></g><g transform="translate(662 704) rotate(8) scale(-1 1)"><g class="hoerer"><path d="M0 0V-62" stroke-width="15"/><circle cx="-9" cy="-70" r="22"/><g transform="translate(-9 -70) rotate(-98)"><ellipse cx="13" rx="4.500" ry="11"/></g></g></g></g></g>
-<g class="no" id="word"><text x="628" y="120" font-size="43">Hit the table</text><text x="628" y="167" font-size="43">anywhere.</text></g>
+<g class="no" id="word"><g id="hier" transform="translate(668 146)"><circle r="52"/><circle r="52"/><circle r="20"/></g><text x="734" y="139" font-size="29">Hit the table</text><text x="734" y="173" font-size="29">anywhere</text></g>
 
 <g transform="translate(112 112) rotate(-6 102 142)"><g class="o j" role="button" tabindex="0" data-k="crash" aria-label="Hit the book: crash">
 <path d="M3 7H211a5 5 0 0 1 5 5V293a5 5 0 0 1-5 5H9a6 6 0 0 1-6-6z" fill="#141414"/><path d="M4 5H209V291H10z" fill="#F6F5F1"/><path d="M206 12V288M208 14V290M12 286.500H204M14 289H206" stroke="#bdb9ae" stroke-width=".8" fill="none"/>
@@ -107,8 +111,9 @@ Kit.on('hit',(k,v,s)=>{puste(v);const pad=document.querySelector(`[data-p=${k}]`
  else grow(T.querySelector(`.o[data-k=${k}] .f`),v,k==='hihat'?.84:.35)}); /* unter der Tasse muss das Rot hervorschauen */
 /* Überall gilt: in der Mitte laut, am Rand leise. */
 const MID={crash:[214,254,170],tommid:[300,634,189],snare:[210,875,700],hihat:[556,398,122]},at=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(T.getScreenCTM().inverse());return{x:p.x,y:p.y}};
+const erster=e=>{if(e.type==='pointerdown'||e.key===' '||e.key==='Enter')$('hier').classList.add('weg')};
 T.querySelectorAll('.pd').forEach(c=>c.onpointerdown=()=>Kit.hit(c.dataset.k,.6));
-T.querySelectorAll('.o[data-k]').forEach(o=>{const k=o.dataset.k;
+T.querySelectorAll('.o[data-k]').forEach(o=>{const k=o.dataset.k;o.addEventListener('pointerdown',erster);o.addEventListener('keydown',erster);
  o.addEventListener('pointerdown',e=>{if(e.button)return;const p=at(e),[x,y,r]=MID[k]??(tall.matches?[340,900,700]:[620,500,700]);const min=k==='kick'?.5:.3;Kit.hit(k,Math.max(min,1-(1-min)*Math.hypot(p.x-x,p.y-y)/r),p)});
  o.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();Kit.hit(k,.75)}})});
 const go=$('go'),pb=$('pb'),tap=()=>Kit.toggle('Film');go.onclick=pb.onclick=tap;pb.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tap()}};
