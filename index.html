@@ -79,7 +79,7 @@ dialog{border:0;border-radius:28px;background:var(--paper);color:var(--ink);padd
 <g id="pads"></g><g class="o" id="pb" role="button" tabindex="0" aria-label="Beat vorspielen"><rect class="rim" x="25" y="424" width="188" height="44" rx="22" fill="#D9381E" id="bar"/><text x="119" y="452" font-size="16" fill="#fff" text-anchor="middle" style="letter-spacing:0;pointer-events:none" id="bt">Spielen</text></g></g></g>
 <g id="luft" class="no"></g>
 </svg></section>
-<section class="film" id="film"><h2>Das ist dein neues Schlagzeug.</h2><div><video id="v" src="video/spielen.mp4?v=4cbc949e" poster="video/spielen.jpg?v=a16898e7" muted loop playsinline preload="metadata" aria-label="Video: So spielt man AnyDrums"></video><div class="knoepfe"><button id="halt"></button><button id="ton"></button></div></div></section>
+<section class="film" id="film"><h2>Das ist dein neues Schlagzeug.</h2><div><video id="v" src="video/spielen.mp4?v=7397bd05" poster="video/spielen.jpg?v=7d2c7512" muted loop playsinline preload="metadata" aria-label="Video: So spielt man AnyDrums"></video><div class="knoepfe"><button id="halt"></button><button id="ton"></button></div></div></section>
 <section class="kacheln">
 <div class="kachel"><h2>25 Instrumente</h2><p>Trommeln, Becken und Percussion. Tipp sie an zum Reinhören.</p>
 <div class="bild wahlphone" role="group" aria-label="Instrument auswählen"><div id="inst"></div></div></div>
@@ -131,7 +131,7 @@ $('dyn').onclick=e=>{const b=e.target.closest('button');if(!b)return;Kit.hit('sn
 const V=$('v'),TO=$('ton'),HA=$('halt'),ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,BOX='<path d="M3 9v6h4l6 5V4L7 9z"/>';let angehalten=calm;
 const zeig=()=>{const p=V.paused;HA.innerHTML=ic(p?'<path d="M7 4v16l13-8z"/>':'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>');HA.setAttribute('aria-label',p?'Video abspielen':'Video anhalten');TO.innerHTML=(V.muted?ic(BOX+'<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>')+'<span>Ton einschalten</span>':ic(BOX+'<path d="M16 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>')+'<span>Ton ausschalten</span>')};
 const los=()=>V.play().catch(zeig),ton=an=>{if(an){Kit.stop();angehalten=false}V.muted=!an;if(an)los();zeig()};
-V.muted=true;V.onplay=V.onpause=zeig;zeig();const weg=()=>{$('film').hidden=true};V.onerror=weg;if(V.error)weg();
+V.style.background=`url(${V.poster}) center/cover`;/* erstes Bild statt Schwarz, falls der Browser beim Neustart der Schleife kurz kein Bild hat */V.muted=true;V.onplay=V.onpause=zeig;zeig();const weg=()=>{$('film').hidden=true};V.onerror=weg;if(V.error)weg();
 TO.onclick=V.onclick=()=>ton(V.muted);HA.onclick=()=>{angehalten=!V.paused;angehalten?V.pause():los()};
 Kit.on('state',n=>n&&ton(false));document.addEventListener('visibilitychange',()=>document.hidden&&ton(false));
 new IntersectionObserver(([e])=>{if(!e.isIntersecting){ton(false);V.pause()}else if(!angehalten)los()}).observe(V);
