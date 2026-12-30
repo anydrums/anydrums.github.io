@@ -1,7 +1,8 @@
 /* Die Klänge der App und ihre Demo-Beats. */
 const Kit = (() => {
   const SLOT = {crash: 2.6, hihat: .5, snare: .9, kick: .8};          // Sekunden je Aufnahme, 6 Stärken x 3 Varianten
-  const EXTRA = ['tomhigh','tommid','tomfloor','ride','ridebell','splash','china','cowbell','shaker','claps','tambourine','claves'];  // je eine Aufnahme
+  const EXTRA = ['tomhigh','tommid','tomfloor','ride','ridebell','splash','china','cowbell','shaker','claps','tambourine','claves',
+    'snarebright','hihathalf','bongohigh','bongolow','conga','quinto','darbuka','cowbellhigh','shakershaken'];  // je eine Aufnahme
   const KEY = {K:['kick',4],k:['kick',2],b:['kick',1],H:['hihat',3],h:['hihat',1],S:['snare',4],m:['snare',2],s:['snare',0],X:['snare',5],C:['crash',4], T:['tommid',4]};
   const beats = {
     'Film':    {bpm:106.2, swing:.5, bars:['C.H.S.H.H.K.S.H.','K.H.S.H.H.K.T.T.']},  // der Beat aus dem Film
